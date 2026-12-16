@@ -1,6 +1,6 @@
 // wrangler.jsonc — Cloudflare Workers config for bistateauto.com
-// Static pages come from dist/ (npm run build). The Worker in worker/index.js runs only when no
-// file matches: old WordPress and spam URLs (301 or 410), otherwise the 404 page.
+// Static pages come from dist/ (npm run build). The Worker in worker/index.js runs first for every request:
+// old WordPress and spam URLs (301 or 410), the Coming Soon page on the real domain, then the static files.
 // No forms on this site, so no D1 database or Brevo secrets.
 {
   "name": "bistateauto",
@@ -10,7 +10,13 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "html_handling": "force-trailing-slash"
+    "html_handling": "force-trailing-slash",
+    "run_worker_first": true
+  },
+  "vars": {
+    // "true": bistateauto.com shows the Coming Soon page (full site only on workers.dev).
+    // Set to "false" and push to launch the full site on bistateauto.com.
+    "COMING_SOON": "true"
   },
   "observability": { "enabled": true }
 }

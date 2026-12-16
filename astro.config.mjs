@@ -42,7 +42,7 @@ export default defineConfig({
   integrations: [
     cloudflareRedirects(),
     sitemap({
-      filter: (page) => !page.includes('/404') && !Object.keys(redirects).some((r) => page.endsWith(r)),
+      filter: (page) => !page.includes('/404') && !page.includes('/coming-soon/') && !Object.keys(redirects).some((r) => page.endsWith(r)),
     }),
   ],
 });

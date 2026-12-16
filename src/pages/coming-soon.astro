@@ -1,0 +1,160 @@
+---
+// Coming Soon page. While COMING_SOON is "true" in wrangler.jsonc, the Worker serves this page at
+// https://bistateauto.com/ and redirects every other page there (the full site stays on workers.dev for review).
+import '@fontsource/barlow/400.css';
+import '@fontsource/barlow/600.css';
+import '@fontsource/barlow/700.css';
+import '@fontsource/barlow-condensed/700-italic.css';
+import '@fontsource/barlow-condensed/800-italic.css';
+import '../styles/global.css';
+import { Image } from 'astro:assets';
+import Icon from '../components/ui/Icon.astro';
+import { getImageFile } from '../lib/images';
+import { NAME, HOURS, DAVENPORT, MOLINE, FACEBOOK, YOUTUBE, GOOGLE_MAP, SITE_URL } from '../data/site';
+
+const title = `${NAME} | Auto Repair Davenport, IA & Moline, IL`;
+const description =
+  'Our new website is coming soon. Bi-State Auto Service Center: locally owned Quad Cities auto repair since 1978. Call Davenport (563) 355-5171 or Moline (309) 736-2059.';
+---
+
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={`${SITE_URL}/`} />
+    <meta name="theme-color" content="#7c0040" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={`${SITE_URL}/`} />
+    <meta property="og:image" content={`${SITE_URL}/logo.png`} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+  </head>
+  <body>
+    <main class="soon">
+      <div class="soon__card">
+        <Image class="soon__logo" src={getImageFile('bi-state.png')} alt="Bi-State Auto Service Center - Take it to Bi-State" width={300} densities={[1, 2]} loading="eager" />
+        <h1>Our new website is <span>coming soon</span></h1>
+        <p class="lead">We&rsquo;re open and ready to help. Locally owned Quad Cities auto repair since 1978, with ASE certified technicians at two locations.</p>
+
+        <div class="soon__locs">
+          {
+            [DAVENPORT, MOLINE].map((L) => (
+              <div class="soon__loc">
+                <h2>{L.label}</h2>
+                <address>{L.street}<br />{L.city}, {L.state} {L.zip}</address>
+                <a class="btn btn-brand" href={`tel:${L.e164}`}><Icon name="phone" /> {L.tel}</a>
+                <a class="soon__dir" href={L.map} rel="noopener">Directions</a>
+              </div>
+            ))
+          }
+        </div>
+
+        <p class="soon__hours"><b>Open:</b> {HOURS}</p>
+
+        <div class="social soon__social">
+          <a href={FACEBOOK} rel="noopener" aria-label="Bi-State Auto on Facebook"><Icon name="facebook" /></a>
+          <a href={YOUTUBE} rel="noopener" aria-label="Bi-State Auto on YouTube"><Icon name="youtube" /></a>
+          <a href={GOOGLE_MAP} rel="noopener" aria-label="Bi-State Auto on Google Maps"><Icon name="map" /></a>
+        </div>
+      </div>
+      <p class="soon__copy">© <span data-current-year>{new Date().getFullYear()}</span> {NAME}</p>
+      <script is:inline>
+        // The year is set at build time; this keeps it current between rebuilds.
+        document.querySelectorAll('[data-current-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
+      </script>
+    </main>
+  </body>
+</html>
+
+<style>
+  .soon {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 18px;
+    padding: 40px max(4vw, 16px);
+    background: radial-gradient(ellipse at 80% 0%, rgba(124, 0, 64, 0.5), transparent 60%),
+      radial-gradient(ellipse at 0% 100%, rgba(124, 0, 64, 0.3), transparent 55%);
+  }
+  .soon__card {
+    width: min(760px, 100%);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--brand);
+    border-radius: 14px;
+    padding: clamp(26px, 5vw, 48px);
+    text-align: center;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55);
+  }
+  .soon__logo {
+    width: min(300px, 70%);
+    height: auto;
+    margin: 0 auto 22px;
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
+  }
+  h1 {
+    font-size: clamp(34px, 6vw, 56px);
+  }
+  h1 span {
+    color: var(--gold);
+    display: block;
+  }
+  .lead {
+    margin: 0 auto 26px;
+  }
+  .soon__locs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    text-align: left;
+  }
+  .soon__loc {
+    background: var(--steel);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--brand);
+    border-radius: 10px;
+    padding: 18px 20px;
+    display: grid;
+    gap: 8px;
+    justify-items: start;
+  }
+  .soon__loc h2 {
+    font-size: 26px;
+    margin: 0;
+  }
+  .soon__loc address {
+    font-style: normal;
+    color: var(--muted);
+  }
+  .soon__dir {
+    font-weight: 600;
+  }
+  .soon__hours {
+    margin: 22px 0 0;
+    font: 800 italic 22px/1.2 var(--head);
+  }
+  .soon__hours b {
+    color: var(--gold);
+  }
+  .soon__social {
+    justify-content: center;
+    margin-top: 18px;
+  }
+  .soon__copy {
+    color: var(--dim);
+    font-size: 14px;
+    margin: 0;
+  }
+  @media (max-width: 600px) {
+    .soon__locs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
