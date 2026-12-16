@@ -1,0 +1,21 @@
+---
+import InnerPage from '../layouts/InnerPage.astro';
+import Frame from '../components/ui/Frame.astro';
+import { serviceSchema } from '../lib/schema';
+const path = '/air-conditioning/';
+---
+
+<InnerPage
+  title="Car A/C Repair Davenport, IA & Moline, IL | Bi-State Auto"
+  description="Car air conditioning service and repair in the Quad Cities. Free A/C repair estimates and budget-friendly fixes at Bi-State Auto in Davenport and Moline."
+  h1="Air Conditioning Service & Repair"
+  lead="Honest A/C diagnosis, free repair estimates and economical fixes."
+  crumbs={[{ name: 'Services', href: '/services/' }, { name: 'Air Conditioning', href: path }]}
+  image="AC-service.jpg"
+  schema={[serviceSchema(path, 'Auto Air Conditioning Repair', 'Car A/C diagnosis, service and repair.')]}
+>
+  <h2>Bi-State Auto will help you keep your cool</h2>
+  <p>Staying cool behind the wheel in a Quad Cities summer is essential. We have the proper tools to diagnose A/C problems efficiently, and we&rsquo;ll work with you on a reasonable budget for the repair.</p>
+  <div class="callout brand"><h3>Quoted more than your house payment somewhere else?</h3><p class="m0">Call us to schedule a <strong>free repair estimate</strong>. We can usually find an economical fix.</p></div>
+  <Frame as="figure" name="ac-system-overview.jpg" alt="Automotive air conditioning system overview diagram" label="A/C System Overview" class="figure" />
+</InnerPage>

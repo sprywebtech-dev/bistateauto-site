@@ -1,0 +1,17 @@
+---
+import Frame from '../ui/Frame.astro';
+interface Props {
+  href: string;
+  title: string;
+  image: string;
+  alt: string;
+  text: string;
+  label: string;
+}
+const { href, title, image, alt, text, label } = Astro.props;
+---
+
+<a class="svc" href={href}>
+  <Frame name={image} alt={alt} label={label} class="im" sizes="(max-width: 980px) 46vw, 280px" />
+  <div class="t"><h3>{title}</h3><p>{text}</p><span class="go">View service →</span></div>
+</a>

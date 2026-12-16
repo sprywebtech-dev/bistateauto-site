@@ -1,0 +1,13 @@
+---
+// Click-to-load YouTube video (no YouTube requests until the visitor presses play).
+import Icon from '../ui/Icon.astro';
+interface Props {
+  id: string;
+  title: string;
+}
+const { id, title } = Astro.props;
+---
+
+<figure class="video" data-yt={id} data-title={title}>
+  <button type="button" aria-label={`Play video: ${title}`}><span><Icon name="play" /><span>{title}</span></span></button>
+</figure>

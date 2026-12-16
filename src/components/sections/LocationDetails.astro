@@ -1,0 +1,31 @@
+---
+// Shared body of the two location pages. The page supplies its own intro and middle sections:
+// <LocationDetails loc="davenport"><p slot="intro">...</p> ...middle content... </LocationDetails>
+import LocationCard from './LocationCard.astro';
+import Tel from '../ui/Tel.astro';
+import { LOCATIONS, SERVICES, type LocationKey } from '../../data/site';
+interface Props {
+  loc: LocationKey;
+}
+const { loc } = Astro.props;
+const other: LocationKey = loc === 'davenport' ? 'moline' : 'davenport';
+const L = LOCATIONS[loc];
+---
+
+<slot name="intro" />
+<h2>Our auto repair services include:</h2>
+<ul class="checks">
+  {SERVICES.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
+  <li>Electrical repair</li>
+</ul>
+<slot />
+<h2>Visit us in {L.city}</h2>
+<div class="locs single"><LocationCard loc={loc} /></div>
+<h2>Contact us</h2>
+<p>Ask about brake service or any other repair. {L.city}: <Tel loc={loc} /> &middot; {LOCATIONS[other].city}: <Tel loc={other} /></p>
+
+<style>
+  .single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+</style>

@@ -1,0 +1,39 @@
+---
+import InnerPage from '../layouts/InnerPage.astro';
+import Frame from '../components/ui/Frame.astro';
+import { serviceSchema } from '../lib/schema';
+import Tel from '../components/ui/Tel.astro';
+const path = '/brakes/';
+---
+
+<InnerPage
+  title="Brake Repair in Davenport, IA & Moline, IL | Bi-State Auto"
+  description="Brake repair and ABS service from ASE certified technicians. Squealing, grinding or pulling? Bi-State Auto in Davenport and Moline services all anti-lock brake systems."
+  h1="Brake Repair & ABS Service"
+  lead="Squealing, grinding, pulling or a soft pedal? Our ASE certified technicians repair all brake and anti-lock (ABS) systems."
+  crumbs={[{ name: 'Services', href: '/services/' }, { name: 'Brakes', href: path }]}
+  image="brakes.jpg"
+  schema={[serviceSchema(path, 'Brake Repair', 'Brake repair and anti-lock brake system (ABS) service.')]}
+>
+  <h2>What&rsquo;s better than a car that goes? A car that stops!</h2>
+  <p>Don&rsquo;t take your brakes for granted. A professional brake check and regular maintenance can be the difference between a near-miss and a major accident. We use high-quality components and match brake pads to your car and the way you drive.</p>
+  <h3>Bring your vehicle in right away if you notice:</h3>
+  <ul class="checks">
+    <li>Squeaking, squealing or grinding when braking</li><li>Brake pedal almost touching the floor before the brakes engage</li>
+    <li>Vehicle pulling to one side when braking</li><li>Pedal, steering wheel or car shaking, vibrating or pulsing when braking</li>
+    <li>Pedal needs extreme pressure to stop under control</li><li>Pedal feels &ldquo;touchy&rdquo; or grabs with little pressure</li>
+    <li>Sticking brakes, hot wheels or rims, or an apparent loss of power</li><li>Poor gas mileage</li>
+    <li>Other vehicles stop faster with less effort</li><li>You want your family in a safe vehicle</li>
+  </ul>
+  <Frame as="figure" name="brake-check.jpg" alt="Brake inspection at Bi-State Auto" label="Brake Check" class="figure" />
+  <h2>We service all anti-lock brake systems (ABS)</h2>
+  <div class="two-col">
+    <div>
+      <h3>What is ABS, and why is my ABS light on?</h3>
+      <p>ABS is a safety system that keeps your wheels rolling while you brake, preventing lockup and skidding. Normal braking feels just like conventional brakes. In a hard stop, ABS kicks in, often with a clicking sound from the pedal or engine bay, so you can stop in control and steer around obstacles.</p>
+    </div>
+    <Frame as="figure" name="abs.jpg" alt="Anti-lock brake system warning light" label="ABS" class="figure" />
+  </div>
+  <p>Federal law has required ABS on new vehicles since 2012, and many manufacturers made it standard much earlier. Designs vary from one manufacturer to the next, and our technicians are trained to identify and repair every style.</p>
+  <div class="callout brand"><h3>ABS light on?</h3><p class="m0">Your brakes still work, but in conventional mode, without ABS protection. The system needs service right away. Call <Tel loc="davenport" /> (Davenport) or <Tel loc="moline" /> (Moline).</p></div>
+</InnerPage>

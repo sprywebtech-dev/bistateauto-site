@@ -1,0 +1,42 @@
+---
+/**
+ * An image inside a framed box. When the file is not in src/assets/images yet, the box shows
+ * its `label` on the brand gradient instead (class `noimg`), so missing photos never leave a hole.
+ * Drop the file into src/assets/images with the same name and it appears on the next build.
+ */
+import { Image } from 'astro:assets';
+import { findImage } from '../../lib/images';
+
+interface Props {
+  name: string;
+  alt: string;
+  label: string;
+  class?: string;
+  as?: 'div' | 'figure' | 'span';
+  /** Above-the-fold image: load eagerly with high priority. */
+  eager?: boolean;
+  /** `sizes` attribute; when set, responsive widths up to the file's own width are generated. */
+  sizes?: string;
+  style?: string;
+}
+
+const { name, alt, label, class: className, as: Tag = 'div', eager = false, sizes, style } = Astro.props;
+const src = findImage(name);
+const widths = src && sizes ? [...new Set([320, 480, 640, 800, 1200].filter((w) => w < src.width).concat(src.width))] : undefined;
+---
+
+<Tag class:list={[className, { noimg: !src }]} data-label={label} style={style}>
+  {
+    src && (
+      <Image
+        src={src}
+        alt={alt}
+        widths={widths}
+        sizes={sizes}
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : undefined}
+        decoding={eager ? undefined : 'async'}
+      />
+    )
+  }
+</Tag>

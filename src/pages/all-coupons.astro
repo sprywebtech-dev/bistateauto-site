@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import InnerPage from '../layouts/InnerPage.astro';
+import Frame from '../components/ui/Frame.astro';
+import { getImageFile } from '../lib/images';
+import { DAVENPORT, MOLINE } from '../data/site';
+---
+
+<InnerPage
+  title="Auto Repair Coupons Davenport & Moline | Bi-State Auto"
+  description="Auto repair coupons and deals from Bi-State Auto Service Center, including air conditioning service and our new customer special: 15% off parts."
+  h1="Coupons"
+  lead="Money-saving offers for Quad Cities drivers."
+  crumbs={[{ name: 'Coupons', href: '/all-coupons/' }]}
+>
+  <p class="lead coupons-intro">Save on your next visit to Bi-State Auto. Print a coupon or show it on your phone when you check in at either location.</p>
+  <div class="coupon-list">
+    <div class="coupon-wrap" id="coupon-new-customer">
+      <div class="coupon">
+        <div class="c-brand"><Image src={getImageFile('bi-state.png')} alt="Bi-State Auto Service Center" width={200} densities={[1, 2]} /></div>
+        <div class="what">New Customer Special</div>
+        <div class="big">15% OFF</div>
+        <div class="what">Parts Only</div>
+        <p class="fine">Labor and tires not included. Not valid with any other offer. Present coupon at time of service.</p>
+        <p class="c-locs">Davenport {DAVENPORT.tel} &middot; Moline {MOLINE.tel}</p>
+      </div>
+      <button class="btn btn-ghost print-btn" type="button" data-print="coupon-new-customer">Print this coupon</button>
+    </div>
+    {
+      ['coupon-1-1-new.jpg', 'coupon-2-2-new.jpg'].map((file, i) => (
+        <div class="coupon-wrap" id={`coupon-${i + 1}`}>
+          <Frame name={file} alt="Bi-State Auto coupon" label="Coupon" class="coupon-img" />
+          <button class="btn btn-ghost print-btn" type="button" data-print={`coupon-${i + 1}`}>Print this coupon</button>
+        </div>
+      ))
+    }
+  </div>
+  <div class="callout">
+    <h3>More ways to save</h3>
+    <ul class="m0">
+      <li><a href="/nationwide-peace-of-mind-warranty/">24-month / 24,000-mile nationwide warranty</a> on qualifying repairs</li>
+      <li>Lifetime warranty on mufflers</li>
+      <li>Free shuttle service or pickup and delivery</li>
+      <li><a href="/fleet-maintainence/">Fleet accounts</a> with consistent fleet pricing</li>
+    </ul>
+  </div>
+</InnerPage>
+
+<style>
+  .coupons-intro {
+    color: var(--ink);
+  }
+</style>

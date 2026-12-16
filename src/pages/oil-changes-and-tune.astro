@@ -1,0 +1,31 @@
+---
+import InnerPage from '../layouts/InnerPage.astro';
+import Frame from '../components/ui/Frame.astro';
+import { serviceSchema } from '../lib/schema';
+const path = '/oil-changes-and-tune/';
+---
+
+<InnerPage
+  title="Oil Changes in Davenport, IA & Moline, IL | Bi-State Auto"
+  description="Quality oil changes with a full multi-point inspection at Bi-State Auto. Conventional and synthetic oil service in Davenport, IA and Moline, IL."
+  h1="Oil Changes"
+  lead="Quality oil and filters, plus a full inspection of fluids, tires, belts, hoses and lights every time."
+  crumbs={[{ name: 'Services', href: '/services/' }, { name: 'Oil Changes', href: path }]}
+  image="svc-oil-changes.jpg"
+  schema={[serviceSchema(path, 'Oil Change', 'Conventional and synthetic oil changes with multi-point inspection.')]}
+>
+  <p>Routine maintenance is the best way to keep your car running smoothly and avoid costly repairs down the road. An oil change is the cheapest insurance you can buy for your vehicle.</p>
+  <h2>How often should you change your oil?</h2>
+  <p>We recommend an oil change every <strong>3,000 miles for conventional oil</strong> and every <strong>6,000 miles for synthetic oil</strong>. You may need more frequent changes if you:</p>
+  <ul><li>Accelerate quickly or drive at high speeds</li><li>Drive in extremely hot or cold weather</li><li>Drive on dirt or gravel roads</li><li>Have an older engine that burns or leaks oil</li><li>Tow trailers or carry heavy loads</li></ul>
+  <Frame as="figure" name="change-engine-oil-light.jpg" alt="Change engine oil warning light" label="Change Engine Oil" class="figure" />
+  <h2>What sets us apart from other repair shops?</h2>
+  <p>Every oil change at Bi-State includes more than oil:</p>
+  <ul class="checks">
+    <li>Quality oil and filters</li><li>Chassis greased where needed</li><li>Brake, antifreeze, washer, steering and transmission fluids checked</li>
+    <li>Tire condition inspected and pressure checked</li><li>Engine compartment inspected for leaks</li><li>Belts, hoses and wiring inspected</li>
+    <li>Lights, wiper blades and air filter checked</li><li>Battery visually inspected</li>
+  </ul>
+  <p>All waste oil and fluids are disposed of properly.</p>
+  <div class="callout"><h3>Due for a tune-up too?</h3><p class="m0">See our <a href="/tune-up/">vehicle maintenance &amp; tune-up services</a>.</p></div>
+</InnerPage>

@@ -1,0 +1,48 @@
+---
+import InnerPage from '../layouts/InnerPage.astro';
+import ServiceCard from '../components/sections/ServiceCard.astro';
+import OfferCard from '../components/sections/OfferCard.astro';
+import LocationsBand from '../components/sections/LocationsBand.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+import { SERVICES } from '../data/site';
+---
+
+<InnerPage
+  title="Auto Repair Services in Davenport & Moline | Bi-State Auto"
+  description="Oil changes, tune-ups, brakes, mufflers, shocks and struts, diagnostics, alignments, A/C and engine/transmission repair at Bi-State Auto in Davenport, IA and Moline, IL."
+  h1="Auto Repair Services"
+  lead="Everything your car needs, from routine maintenance to major repairs, at two Quad Cities locations."
+  crumbs={[{ name: 'Services', href: '/services/' }]}
+  sidebar={false}
+>
+  <section class="band">
+    <div class="wrap">
+      <div class="svc-grid">
+        {
+          SERVICES.map((s) => (
+            <ServiceCard
+              href={s.href}
+              title={s.label}
+              image={s.cardImage ?? 'tune-up-banner.jpg'}
+              alt={`${s.cardTitle ?? s.label} at Bi-State Auto`}
+              label={s.cardTitle ?? s.label}
+              text={s.cardText ?? 'Manufacturer-recommended maintenance to keep your car running strong.'}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <section class="band alt">
+    <div class="wrap split">
+      <div class="prose">
+        <h2>Complete auto repair for all makes and models</h2>
+        <p>From routine oil changes to engine and transmission replacement, Bi-State Auto Service Center handles foreign and domestic vehicles at both of our Quad Cities shops. Our ASE certified technicians use current diagnostic equipment and quality parts, and we&rsquo;ll give you an estimate before any work begins.</p>
+        <ul class="checks"><li>Electrical repair</li><li>Catalytic converters</li><li>Exhaust headers</li><li>Custom dual exhaust</li><li>Transmission flushes</li><li>Battery &amp; charging tests</li></ul>
+      </div>
+      <div><OfferCard /></div>
+    </div>
+  </section>
+  <LocationsBand />
+  <CtaBand />
+</InnerPage>

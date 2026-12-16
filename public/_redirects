@@ -1,0 +1,6 @@
+# public/_redirects — Cloudflare 301 redirects.
+# Page redirects (/home/, /welcome/, /coupons/, ...) are added to dist/_redirects at build time from
+# `redirects` in astro.config.mjs; edit them there. Old WordPress paths that are gone (410) and the
+# old ?p= links are handled in worker/index.js.
+/sitemap.xml        /sitemap-index.xml  301
+/sitemap_index.xml  /sitemap-index.xml  301

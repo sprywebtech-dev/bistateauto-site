@@ -1,0 +1,53 @@
+---
+import Frame from '../ui/Frame.astro';
+import Tel from '../ui/Tel.astro';
+import OfferCard from '../sections/OfferCard.astro';
+import { HOURS, GOOGLE_REVIEW } from '../../data/site';
+---
+
+<aside class="sidebar" aria-label="Contact and offers">
+  <div class="card call-card">
+    <div class="card-body">
+      <h3>Call to schedule</h3>
+      <div class="ph"><span>Davenport, IA</span><Tel loc="davenport" class="num" /></div>
+      <div class="ph"><span>Moline, IL</span><Tel loc="moline" class="num" /></div>
+      <p class="muted side-note">{HOURS}. Car not drivable? Ask about towing.</p>
+    </div>
+  </div>
+  <OfferCard />
+  <div class="card media-card">
+    <a href="/nationwide-peace-of-mind-warranty/">
+      <Frame name="side_banner.jpg" alt="24 month / 24,000 mile nationwide Peace-of-Mind warranty" label="24 Month / 24,000 Mile Nationwide Warranty" class="mc-im" />
+      <div class="card-body"><h3>24/24 Nationwide Warranty</h3><p class="muted card-text">Parts and labor on qualifying repairs, honored at 14,000+ locations.</p></div>
+    </a>
+  </div>
+  <div class="card media-card">
+    <Frame name="shuttle-service.png" alt="Free shuttle service or pickup and delivery" label="Free Shuttle Service" class="mc-im" />
+    <div class="card-body"><h3>Free shuttle service</h3><p class="muted card-text">Free shuttle or vehicle pickup and delivery. Just ask when you call.</p></div>
+  </div>
+  <div class="card media-card">
+    <Frame name="towing.jpg" alt="Towing available" label="Towing Available" class="mc-im" />
+    <div class="card-body"><h3>Towing available</h3><p class="muted card-text">Broken down or not drivable? We can arrange to have it picked up.</p></div>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <h3>Post a review</h3>
+      <p class="muted card-text-sm">Had a good experience? Tell your neighbors on Google.</p>
+      <a class="btn btn-gold" href={GOOGLE_REVIEW} rel="noopener">Review us on Google</a>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .side-note {
+    margin: 8px 0 0;
+    font-size: 15px;
+  }
+  .card-text {
+    margin: 0;
+    font-size: 15px;
+  }
+  .card-text-sm {
+    font-size: 15px;
+  }
+</style>

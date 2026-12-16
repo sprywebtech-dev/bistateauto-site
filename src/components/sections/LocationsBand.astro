@@ -1,0 +1,14 @@
+---
+import LocationCard from './LocationCard.astro';
+interface Props {
+  title?: string;
+}
+const { title = 'Two Quad Cities locations' } = Astro.props;
+---
+
+<section class="band alt" aria-labelledby="loc-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="loc-h">{title}</h2><p>Call ahead to schedule, or just drive in.</p></div>
+    <div class="locs"><LocationCard loc="davenport" /><LocationCard loc="moline" /></div>
+  </div>
+</section>

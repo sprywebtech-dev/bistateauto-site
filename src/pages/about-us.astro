@@ -1,0 +1,20 @@
+---
+import InnerPage from '../layouts/InnerPage.astro';
+import Staff from '../components/sections/Staff.astro';
+---
+
+<InnerPage
+  title="About Bi-State Auto Service Center | Quad Cities Since 1978"
+  description="Bi-State Auto Service Center has served the Quad Cities since 1978, from Bi-State Muffler and Brake to full-service auto repair in Davenport, IA and Moline, IL."
+  h1="About Us"
+  lead="Locally owned, ASE certified and serving Davenport and Moline drivers for more than four decades."
+  crumbs={[{ name: 'About Us', href: '/about-us/' }]}
+>
+  <h2>A Quad Cities shop since 1978</h2>
+  <p>Todd and Mick Landauer opened the business in 1978 as a Meineke franchise. In 1993 they left Meineke and became <strong>Bi-State Muffler and Brake</strong>.</p>
+  <p>Scott Hildebrant bought the business in 2010 and expanded it into full-service auto repair. In 2012 the name changed to <strong>Bi-State Auto Service Center</strong> to reflect the complete line of services we offer. Bi-State once had four locations; today we serve the Quad Cities from two: Davenport, Iowa and Moline, Illinois.</p>
+  <h2>Meet our team</h2>
+  <Staff />
+  <h2 class="mt-section">Hours</h2>
+  <p>Monday&ndash;Friday, 7:30am&ndash;5:30pm.</p>
+</InnerPage>

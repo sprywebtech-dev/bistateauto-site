@@ -1,0 +1,18 @@
+---
+import InnerPage from '../layouts/InnerPage.astro';
+import Quotes from '../components/sections/Quotes.astro';
+import { GOOGLE_REVIEW, FACEBOOK } from '../data/site';
+---
+
+<InnerPage
+  title="Leave a Review | Bi-State Auto Service Center"
+  description="Share your experience with Bi-State Auto Service Center. Leave a review on Google or Facebook for our Davenport, IA and Moline, IL locations."
+  h1="Leave a Review"
+  lead="Tell us, and your neighbors, how we did."
+  crumbs={[{ name: 'Leave a Review', href: '/review-site/' }]}
+>
+  <p>Thank you for choosing Bi-State Auto. Reviews help your neighbors find an honest shop, and they help us keep improving.</p>
+  <div class="btns"><a class="btn btn-gold" href={GOOGLE_REVIEW} rel="noopener">Review us on Google</a><a class="btn btn-ghost" href={FACEBOOK} rel="noopener">Find us on Facebook</a></div>
+  <h2 class="mt-section">Recent testimonials</h2>
+  <Quotes />
+</InnerPage>

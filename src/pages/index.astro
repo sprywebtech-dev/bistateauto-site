@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Frame from '../components/ui/Frame.astro';
+import CallButtons from '../components/ui/CallButtons.astro';
+import ServiceCard from '../components/sections/ServiceCard.astro';
+import OfferCard from '../components/sections/OfferCard.astro';
+import Staff from '../components/sections/Staff.astro';
+import Quotes from '../components/sections/Quotes.astro';
+import Brands from '../components/sections/Brands.astro';
+import LocationsBand from '../components/sections/LocationsBand.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+import { SERVICES, GOOGLE_REVIEW } from '../data/site';
+---
+
+<BaseLayout
+  title="Auto Repair Davenport IA & Moline IL | Bi-State Auto Service Center"
+  description="Locally owned Quad Cities auto repair since 1978. ASE certified technicians for brakes, exhaust, A/C, diagnostics, alignments and more in Davenport, IA and Moline, IL."
+>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Auto Repair in Davenport, IA <span>&amp; Moline, IL</span></h1>
+        <p class="lead">Bi-State Auto Service Center has been a locally owned Quad Cities business since 1978. ASE certified technicians, honest estimates and two convenient locations.</p>
+        <ul class="hero-points"><li>ASE Certified Technicians</li><li>NAPA AutoCare Center</li><li>Free Shuttle Service</li><li>Towing Available</li></ul>
+        <CallButtons />
+      </div>
+      <div class="hero-media">
+        <Frame name="tune-up-banner.jpg" alt="Tune-up before you take off: extend engine life, improve gas mileage, prevent breakdowns, increase performance" label="Tune-Up Before You Take-Off" class="plate" eager sizes="(max-width: 860px) 92vw, 560px" />
+        <div class="hero-badges">
+          <div class="hero-badge"><b>1978</b><span>Locally owned since</span></div>
+          <div class="hero-badge"><b>24/24</b><span>Month / mile nationwide warranty</span></div>
+          <div class="hero-badge"><b>2</b><span>Quad Cities locations</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="hours-strip"><div class="wrap"><span>Open:</span> Monday &ndash; Friday 7:30am &ndash; 5:30pm</div></div>
+
+  <section class="band" aria-labelledby="welcome-h">
+    <div class="wrap split">
+      <div>
+        <h2 id="welcome-h">Welcome to Bi-State Auto</h2>
+        <p>We are a locally owned Quad Cities business since 1978. In 2012 we changed our name from Bi-State Muffler and Brake to Bi-State Auto Service Center, a name that better reflects the complete line of services we offer.</p>
+        <p>We have ASE Certified technicians on staff to make sure repairs are done correctly the first time, getting you back on the road fast and safely. Whatever your car needs, we can help. Call today to schedule an appointment or just drive in.</p>
+        <p><strong>Car broken down or not drivable?</strong> We can make arrangements to have it picked up.</p>
+        <div class="btns"><a class="btn btn-brand" href="/services/">See all services</a><a class="btn btn-ghost" href="/about-us/">About Bi-State</a></div>
+      </div>
+      <div class="welcome-side">
+        <Frame name="side_banner.jpg" alt="24 month / 24,000 mile nationwide Peace-of-Mind warranty" label="24/24 Nationwide Warranty" class="warranty-plate" />
+        <div class="hero-points-col">
+          <div><b>ASE</b><span>Certified technicians</span></div>
+          <div><b>NAPA</b><span>AutoCare Center</span></div>
+          <div><b>Free</b><span>Shuttle service</span></div>
+          <div><b>Tow</b><span>Pickup available</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" aria-labelledby="team-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="team-h">Meet our team</h2><p>Experienced, friendly people at both locations. <a href="/about-us/">More about Bi-State</a></p></div>
+      <Staff short />
+    </div>
+  </section>
+
+  <section class="band alt" aria-labelledby="svc-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="svc-h">Our Services</h2><p>Foreign and domestic, all makes and models. Complete auto repair at both locations.</p></div>
+      <div class="svc-grid">
+        {
+          SERVICES.filter((s) => s.cardTitle).map((s) => (
+            <ServiceCard href={s.href} title={s.cardTitle!} image={s.cardImage!} alt={`${s.cardTitle} at Bi-State Auto`} label={s.cardTitle!} text={s.cardText!} />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="why-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="why-h">Why Quad Cities drivers take it to Bi-State</h2></div>
+      <div class="trust">
+        <div class="item"><Frame name="ase-logo.png" alt="ASE Certified" label="ASE" class="ic" /><div><h3>ASE Certified</h3><p>We employ technicians certified by ASE. Ask us to show you their credentials.</p></div></div>
+        <div class="item"><Frame name="napa-autocare.png" alt="NAPA AutoCare Center" label="NAPA" class="ic" /><div><h3>NAPA AutoCare Center</h3><p>Quality parts backed by a nationwide network.</p></div></div>
+        <div class="item"><Frame name="side_banner.jpg" alt="24 month 24,000 mile warranty" label="24/24" class="ic" style="background:#fff" /><div><h3>24/24 Warranty</h3><p>Parts and labor on qualifying repairs, honored nationwide. <a href="/nationwide-peace-of-mind-warranty/">Details</a></p></div></div>
+        <div class="item"><Frame name="shuttle-service.png" alt="Free shuttle service" label="Shuttle" class="ic" /><div><h3>Free Shuttle</h3><p>Free shuttle service or vehicle pickup and delivery.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" aria-labelledby="offers-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="offers-h">Specials &amp; extras</h2><p>Fleet accounts welcome. We accept Visa, MasterCard and Discover.</p></div>
+      <div class="coupons">
+        <OfferCard />
+        <div class="card media-card">
+          <Frame name="towing.jpg" alt="Towing available" label="Towing Available" class="mc-im" />
+          <div class="card-body"><h3>Towing available</h3><p class="muted">Broken down or not drivable? Call either location and we will arrange to have it picked up.</p></div>
+        </div>
+        <div class="card">
+          <div class="card-body"><h3>Fleet accounts</h3><p class="muted">Consistent fleet pricing, discounted preventive maintenance and priority service for local businesses.</p><a class="btn btn-brand" href="/fleet-maintainence/">Fleet maintenance</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="t-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="t-h">What our customers say</h2><p><a href="/testimonials/">More testimonials</a> &middot; <a href={GOOGLE_REVIEW} rel="noopener">Post a review on Google</a></p></div>
+      <Quotes />
+    </div>
+  </section>
+
+  <section class="band alt" aria-labelledby="b-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="b-h">Brands we trust</h2><p>Quality tires, brakes, exhaust and suspension parts from names you know.</p></div>
+      <Brands />
+    </div>
+  </section>
+  <LocationsBand />
+  <CtaBand />
+</BaseLayout>

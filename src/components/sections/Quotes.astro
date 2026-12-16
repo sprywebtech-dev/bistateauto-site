@@ -1,0 +1,14 @@
+---
+import { QUOTES } from '../../data/site';
+---
+
+<div class="quotes">
+  {
+    QUOTES.map((q) => (
+      <figure class="quote">
+        <blockquote>{q.text}</blockquote>
+        <figcaption>— {q.author}</figcaption>
+      </figure>
+    ))
+  }
+</div>

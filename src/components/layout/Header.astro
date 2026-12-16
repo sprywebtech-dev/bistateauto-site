@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../ui/Icon.astro';
+import Tel from '../ui/Tel.astro';
+import { getImageFile } from '../../lib/images';
+import { NAME, HOURS, SERVICES, NAV, DAVENPORT, MOLINE } from '../../data/site';
+
+const path = Astro.url.pathname;
+const current = (href: string) => (path === href ? 'page' : undefined);
+const logo = getImageFile('bi-state.png');
+---
+
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar">
+  <div class="wrap">
+    <span class="tb-hours"><b>Open</b> {HOURS}</span>
+    <span class="tb-phones"><span>Davenport, IA <Tel loc="davenport" /></span><span>Moline, IL <Tel loc="moline" /></span></span>
+  </div>
+</div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label={`${NAME} home`}>
+      <Image src={logo} alt="Bi-State Auto Service Center - Take it to Bi-State" widths={[300, 472]} sizes="236px" loading="eager" fetchpriority="high" />
+    </a>
+    <button class="menu-btn" type="button" aria-controls="site-nav" aria-expanded="false"><Icon name="menu" /><span>Menu</span></button>
+    <div class="scrim"></div>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <button class="menu-btn nav-close" type="button" aria-label="Close menu"><Icon name="close" /></button>
+      <ul>
+        <li><a href="/" aria-current={current('/')}>Home</a></li>
+        <li class="has-sub">
+          <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-services">Services <Icon name="caret" /></button>
+          <ul class="sub" id="sub-services">
+            <li><a href="/services/">All Services</a></li>
+            {SERVICES.map((s) => <li><a href={s.href} aria-current={current(s.href)}>{s.label}</a></li>)}
+          </ul>
+        </li>
+        {NAV.map((n) => <li><a href={n.href} aria-current={current(n.href)}>{n.label}</a></li>)}
+        {
+          [DAVENPORT, MOLINE].map((L) => (
+            <li class="nav-cta nav-cta-mobile">
+              <a class="btn btn-brand" href={`tel:${L.e164}`}>
+                <Icon name="phone" /> {L.city} {L.tel}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

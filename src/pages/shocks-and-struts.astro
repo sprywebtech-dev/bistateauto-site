@@ -1,0 +1,38 @@
+---
+import InnerPage from '../layouts/InnerPage.astro';
+import Frame from '../components/ui/Frame.astro';
+import { serviceSchema } from '../lib/schema';
+const path = '/shocks-and-struts/';
+const signs = [
+  'Poor steering response, stiffness or noise when steering',
+  'Fluid leaks from the shock or strut body',
+  'Dented or damaged shock or strut bodies',
+  'Broken, damaged, corroded or worn mounts or bushings',
+  'Excessive “nose dive” or instability when braking',
+  'Vehicle sways or leans on turns or lane changes',
+  'Cupped, uneven tire wear',
+  'Excessive bounce after hitting a bump',
+  'Harsh, bumpy or shaky ride',
+];
+---
+
+<InnerPage
+  title="Shocks & Struts Replacement Davenport & Moline | Bi-State Auto"
+  description="Bumpy ride, nose dive or uneven tire wear? Shocks and struts inspection and replacement in Davenport, IA and Moline, IL. Monroe, Rancho, Bilstein and Gabriel."
+  h1="Shocks & Struts"
+  lead="A smooth, controlled ride and shorter stops start with healthy shocks and struts."
+  crumbs={[{ name: 'Services', href: '/services/' }, { name: 'Shocks & Struts', href: path }]}
+  image="svc-struts-shocks.jpg"
+  schema={[serviceSchema(path, 'Shocks and Struts Replacement', 'Shock absorber and strut inspection and replacement.')]}
+>
+  <h2>Signs your vehicle needs new shocks and struts</h2>
+  <p>Look for fluid leaks, dented or damaged shock and strut bodies or mounts, and unusual tire wear such as cupping. On the road, watch for a bumpy or shaky ride, poor steering response, stiffness or noise when steering, nose dive or instability when braking, and swaying or leaning in turns and lane changes.</p>
+  <p>Testing suggests original equipment shocks and struts may wear out around <strong>50,000 miles</strong>, depending on your vehicle and driving conditions.</p>
+  <h2>Symptoms of worn shocks and struts</h2>
+  <ul class="icon-list">
+    {signs.map((s, i) => <li><Frame as="span" name={`warnshocks${i + 1}.png`} alt="" label="" class="ic" /><span>{s}</span></li>)}
+  </ul>
+  <p>If you notice any of these symptoms, have your vehicle inspected at either Bi-State Auto location.</p>
+  <h2>Support</h2>
+  <p>Have a question about a product or installation? Our team of professional technicians is happy to help with answers and additional assistance.</p>
+</InnerPage>

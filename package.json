@@ -1,0 +1,25 @@
+{
+  "name": "bistateauto",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "preview:worker": "astro build && wrangler dev --port 8788"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "wrangler": "^4.174.0"
+  }
+}

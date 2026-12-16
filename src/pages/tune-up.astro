@@ -1,0 +1,28 @@
+---
+import InnerPage from '../layouts/InnerPage.astro';
+import Frame from '../components/ui/Frame.astro';
+import { serviceSchema } from '../lib/schema';
+const path = '/tune-up/';
+---
+
+<InnerPage
+  title="Vehicle Maintenance & Tune-Ups | Bi-State Auto Quad Cities"
+  description="Tune-ups and manufacturer-recommended maintenance in Davenport, IA and Moline, IL. Spark plugs, fluid flushes, fuel injector cleaning, battery testing and more."
+  h1="Vehicle Maintenance & Tune-Ups"
+  lead="Extend engine life, improve gas mileage, prevent breakdowns and increase performance."
+  crumbs={[{ name: 'Services', href: '/services/' }, { name: 'Vehicle Maintenance & Tune-Ups', href: path }]}
+  image="tune-up-banner.jpg"
+  imageLabel="Tune-Up Before You Take-Off"
+  schema={[serviceSchema(path, 'Vehicle Maintenance and Tune-Up', 'Manufacturer-recommended maintenance and tune-ups.')]}
+>
+  <p>Your vehicle should be maintained according to the manufacturer&rsquo;s schedule in your owner&rsquo;s manual. A tune-up improves performance and gas mileage, and it keeps undue strain off other components, which can save you thousands in major repairs.</p>
+  <Frame as="figure" name="unnamed.jpg" alt="Tune-up specialist at Bi-State Auto" label="Tune-Up Specialist" class="figure" />
+  <h2>Tune-up maintenance we perform as needed</h2>
+  <ul class="checks">
+    <li>Radiator flush</li><li>Transmission flush</li><li>Check and adjust ignition timing (if applicable)</li><li>Replace spark plugs</li>
+    <li>Inspect spark plug wires</li><li>Rotate tires</li><li>Inspect brake pads, rotors and drums</li><li>Lubricate and check parking brake cables</li>
+    <li>Replace EGR/PCV valve</li><li>Scan computer for fault codes</li><li>Inspect spare tire</li><li>Load test battery and charging system</li>
+    <li>Replace O2 sensor if needed*</li><li>Inspect for exhaust leaks</li><li>Replace fuel filter</li><li>Clean fuel injectors</li><li>Inspect steering and suspension</li>
+  </ul>
+  <p class="muted">*Additional charges may apply.</p>
+</InnerPage>

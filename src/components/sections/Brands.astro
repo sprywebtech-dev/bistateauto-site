@@ -1,0 +1,9 @@
+---
+// Brand logo wall (home page). Missing logo files show the brand name.
+import Frame from '../ui/Frame.astro';
+import { BRANDS } from '../../data/site';
+---
+
+<div class="brands">
+  {BRANDS.map(([file, name]) => <Frame name={`${file}.jpg`} alt={`${name} logo`} label={name} class="brand-chip" />)}
+</div>

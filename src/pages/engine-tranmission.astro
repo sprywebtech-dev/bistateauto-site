@@ -1,0 +1,36 @@
+---
+import InnerPage from '../layouts/InnerPage.astro';
+import Frame from '../components/ui/Frame.astro';
+import { serviceSchema } from '../lib/schema';
+import Tel from '../components/ui/Tel.astro';
+import Video from '../components/sections/Video.astro';
+const path = '/engine-tranmission/';
+---
+
+<InnerPage
+  title="Engine & Transmission Replacement | JASPER | Bi-State Auto"
+  description="Remanufactured JASPER engines, transmissions, differentials and transfer cases installed in Davenport, IA and Moline, IL. Call Bi-State Auto for an estimate."
+  h1="Engine & Transmission"
+  lead="Remanufactured JASPER engines and transmissions: a smart alternative to a new car payment."
+  crumbs={[{ name: 'Services', href: '/services/' }, { name: 'Engine / Transmission', href: path }]}
+  image="engine.jpg"
+  schema={[serviceSchema(path, 'Engine and Transmission Replacement', 'Remanufactured JASPER engine, transmission and differential installation.')]}
+>
+  <p>Bi-State Auto installs remanufactured gas engines, transmissions, differentials, rear axle assemblies and transfer cases from <strong>JASPER Engines &amp; Transmissions</strong>.</p>
+  <h2>Give your vehicle a new lease on life with JASPER</h2>
+  <p>Oil leaks and strange engine noises don&rsquo;t have to mean a new car payment. We can install a completely remanufactured JASPER gas or diesel engine, transmission or differential. JASPER also builds performance crate engines, all proudly remanufactured in the U.S.A.</p>
+  <div class="two-col">
+    <Frame as="figure" name="usa-proud.jpg" alt="JASPER: proudly remanufactured in the U.S.A." label="Proudly Remanufactured in the U.S.A." class="figure" />
+    <div class="callout mt0">
+      <h3>Call for an estimate</h3>
+      <p>Davenport <Tel loc="davenport" /><br />Moline <Tel loc="moline" /></p>
+      <p class="m0"><a href="https://www.jasperengines.com/" rel="noopener">JASPER warranty information</a></p>
+    </div>
+  </div>
+  <h2>Watch: JASPER remanufacturing</h2>
+  <div class="videos">
+    <Video id="Li9_JkSqfYE" title="JASPER video 1" />
+    <Video id="oz7BvJhgJaE" title="JASPER video 2" />
+    <Video id="hE0FtDzuAsQ" title="JASPER video 3" />
+  </div>
+</InnerPage>

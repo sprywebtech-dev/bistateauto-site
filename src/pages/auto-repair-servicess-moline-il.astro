@@ -1,0 +1,22 @@
+---
+import InnerPage from '../layouts/InnerPage.astro';
+import LocationDetails from '../components/sections/LocationDetails.astro';
+---
+
+<InnerPage
+  title="Auto Repair Moline, IL | Bi-State Auto Service Center"
+  description="Trusted auto repair in Moline, IL since 1978. Free shuttle, lifetime muffler warranty and ASE certified mechanics at 1849 15th St. Place. Call (309) 736-2059."
+  h1="Moline, IL Auto Repair Services"
+  lead="1849 15th St. Place, Moline, IL 61265 · Monday–Friday 7:30am–5:30pm"
+  crumbs={[{ name: 'Moline, IL', href: '/auto-repair-servicess-moline-il/' }]}
+  image="engine.jpg"
+  imageLabel="Moline, IL"
+>
+  <LocationDetails loc="moline">
+    <p slot="intro">Bi-State Auto is your trusted car repair provider in Moline, IL, for routine maintenance, oil changes and complete repairs done quickly and efficiently. Call or stop in to see Jeff Lingafelter, our Store Manager with more than 35 years in the industry.</p>
+    <h2>Exceptional customer care</h2>
+    <p>We know waiting on car repairs is inconvenient. That&rsquo;s why we offer a <strong>free shuttle service</strong> for pick-ups and drop-offs, a <strong>lifetime warranty on mufflers</strong> and other guarantees. We stand behind our workmanship and guarantee your satisfaction.</p>
+    <h2>ASE certified mechanics</h2>
+    <p>Our team of ASE certified mechanics repairs all makes and models, foreign and domestic, and we&rsquo;ve served Moline drivers since 1978. Call today for car repairs and service.</p>
+  </LocationDetails>
+</InnerPage>

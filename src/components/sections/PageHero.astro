@@ -1,0 +1,32 @@
+---
+// Inner-page hero: breadcrumbs, the page's <h1>, lead text, call buttons and an optional photo.
+import Frame from '../ui/Frame.astro';
+import CallButtons from '../ui/CallButtons.astro';
+import type { Crumb } from '../../lib/schema';
+interface Props {
+  h1: string;
+  lead?: string;
+  crumbs: Crumb[];
+  image?: string;
+  imageLabel?: string;
+  buttons?: boolean;
+}
+const { h1, lead, crumbs, image, imageLabel, buttons = true } = Astro.props;
+---
+
+<section class:list={['page-hero', { 'noimg-hero': !image }]}>
+  <div class="wrap">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          {crumbs.map((c, i) => (i === crumbs.length - 1 ? <li aria-current="page">{c.name}</li> : <li><a href={c.href}>{c.name}</a></li>))}
+        </ol>
+      </nav>
+      <h1>{h1}</h1>
+      {lead && <p class="lead">{lead}</p>}
+      {buttons && <CallButtons />}
+    </div>
+    {image && <Frame name={image} alt={h1} label={imageLabel ?? h1} class="ph-img" eager sizes="(max-width: 760px) 340px, 420px" />}
+  </div>
+</section>

@@ -1,0 +1,17 @@
+---
+import InnerPage from '../layouts/InnerPage.astro';
+import Quotes from '../components/sections/Quotes.astro';
+import { GOOGLE_REVIEW } from '../data/site';
+---
+
+<InnerPage
+  title="Customer Testimonials | Bi-State Auto Service Center"
+  description="Read what Quad Cities drivers say about Bi-State Auto Service Center: honest, knowledgeable technicians and fair labor rates in Davenport, IA and Moline, IL."
+  h1="Testimonials"
+  lead="Knowledgeable, honest and fair: what our customers say about Bi-State Auto."
+  crumbs={[{ name: 'Testimonials', href: '/testimonials/' }]}
+>
+  <p>Honesty is the word our customers use most. Here&rsquo;s what a few of them have said.</p>
+  <Quotes />
+  <div class="callout"><h3>Tell us how we did</h3><p>Your review helps other Quad Cities drivers find an honest shop.</p><a class="btn btn-gold" href={GOOGLE_REVIEW} rel="noopener">Post a review on Google</a></div>
+</InnerPage>

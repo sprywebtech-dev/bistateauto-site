@@ -1,0 +1,27 @@
+---
+import InnerPage from '../layouts/InnerPage.astro';
+import Frame from '../components/ui/Frame.astro';
+import { serviceSchema } from '../lib/schema';
+const path = '/mufflers/';
+---
+
+<InnerPage
+  title="Mufflers & Exhaust Repair Quad Cities | Bi-State Auto"
+  description="One of the few exhaust centers left in the Quad Cities. Lifetime muffler warranty, catalytic converters, headers and custom dual exhaust in Davenport and Moline."
+  h1="Mufflers & Exhaust Systems"
+  lead="Lifetime muffler warranty, catalytic converters, headers and custom performance dual exhaust."
+  crumbs={[{ name: 'Services', href: '/services/' }, { name: 'Mufflers & Exhaust', href: path }]}
+  image="svc-muffler-exhaust.jpg"
+  imageLabel="Mufflers & Exhaust"
+  schema={[serviceSchema(path, 'Muffler and Exhaust Repair', 'Mufflers, catalytic converters, headers and custom dual exhaust.')]}
+>
+  <p>Bi-State Auto started out as Bi-State Muffler and Brake, and we are one of the few exhaust centers left in the Quad Cities. We offer a <strong>lifetime warranty on mufflers</strong>.</p>
+  <ul class="checks"><li>Mufflers with lifetime warranty</li><li>Catalytic converters</li><li>Exhaust headers</li><li>Complete line of performance dual exhausts, custom made to your needs</li></ul>
+  <h2>Exhaust brands we install</h2>
+  <p>We work with Walker, Flowmaster, MagnaFlow and Dynomax exhaust products. Use the manufacturer catalogs below to find the right system or component for your vehicle, then call us for a quote.</p>
+  <div class="tiles">
+    <a class="tile" href="https://www.walkerexhaust.com/" rel="noopener"><Frame name="ecatalog_WE.png" alt="Walker exhaust e-catalog" label="Walker" class="im" /><span>Walker e-catalog lookup</span></a>
+    <a class="tile" href="https://www.flowmastermufflers.com/" rel="noopener"><Frame name="logo5.png" alt="Flowmaster" label="Flowmaster" class="im" /><span>Flowmaster mufflers</span></a>
+    <a class="tile" href="https://www.magnaflow.com/" rel="noopener"><Frame name="logo6.png" alt="MagnaFlow" label="MagnaFlow" class="im" /><span>MagnaFlow exhaust</span></a>
+  </div>
+</InnerPage>

@@ -1,0 +1,16 @@
+// wrangler.jsonc — Cloudflare Workers config for bistateauto.com
+// Static pages come from dist/ (npm run build). The Worker in worker/index.js runs only when no
+// file matches: old WordPress and spam URLs (301 or 410), otherwise the 404 page.
+// No forms on this site, so no D1 database or Brevo secrets.
+{
+  "name": "bistateauto",
+  "account_id": "2db90d096d00b8ac873e13f5dce08fdc",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "force-trailing-slash"
+  },
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,25 @@
+---
+import InnerPage from '../layouts/InnerPage.astro';
+import Frame from '../components/ui/Frame.astro';
+import { serviceSchema } from '../lib/schema';
+const path = '/wheel-alignment/';
+---
+
+<InnerPage
+  title="Wheel Alignment, Steering & Suspension | Bi-State Auto Quad Cities"
+  description="Wheel alignments in Davenport, IA and Moline, IL, with a full steering and suspension inspection first. Quality MOOG chassis parts from ASE certified technicians."
+  h1="Steering, Suspension & Alignments"
+  lead="At Bi-State Auto we can keep your car from heading the wrong direction."
+  crumbs={[{ name: 'Services', href: '/services/' }, { name: 'Steering, Suspension & Alignments', href: path }]}
+  image="svc-suspension-alignment.jpg"
+  schema={[serviceSchema(path, 'Wheel Alignment and Suspension Repair', 'Steering and suspension inspection and wheel alignment.')]}
+>
+  <h2>We inspect before we align</h2>
+  <p>Bi-State will inspect all steering and suspension components before recommending an alignment. If these parts are worn, paying for an alignment alone won&rsquo;t fix the problem:</p>
+  <ul class="checks"><li>Tie rod ends and ball joints</li><li>Springs, shocks and struts</li><li>Control arms</li><li>Bushings and bearings</li><li>Sway bar links and bushings</li></ul>
+  <p>We recommend replacing worn parts before any alignment, and we use only the highest quality <strong>MOOG chassis parts</strong>.</p>
+  <Frame as="figure" name="Front-end-Illistration.jpg" alt="Front end steering and suspension illustration" label="Front End" class="figure" />
+  <h2>Signs you need an alignment</h2>
+  <ul><li>Uneven tire wear, often more on the outside edges</li><li>The car drifts to one side with the steering wheel straight</li><li>The steering wheel vibrates</li><li>The car drives straight but the steering wheel is off-center</li></ul>
+  <p>No symptoms but it&rsquo;s been a while? Check your owner&rsquo;s manual for the recommended interval, then call for an appointment and a thorough inspection.</p>
+</InnerPage>

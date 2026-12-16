@@ -1,0 +1,19 @@
+---
+// "Davenport (563) ..." / "Moline (309) ..." call buttons used in heroes and CTA bands.
+import Icon from './Icon.astro';
+import { DAVENPORT, MOLINE } from '../../data/site';
+interface Props {
+  variant?: 'brand' | 'gold';
+}
+const { variant = 'brand' } = Astro.props;
+---
+
+<div class="btns">
+  {
+    [DAVENPORT, MOLINE].map((L) => (
+      <a class={`btn btn-${variant}`} href={`tel:${L.e164}`}>
+        <Icon name="phone" /> {L.city} {L.tel}
+      </a>
+    ))
+  }
+</div>

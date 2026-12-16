@@ -1,0 +1,12 @@
+---
+// Click-to-call link for one of the two shops.
+import { LOCATIONS, type LocationKey } from '../../data/site';
+interface Props {
+  loc: LocationKey;
+  class?: string;
+}
+const { loc, class: className } = Astro.props;
+const L = LOCATIONS[loc];
+---
+
+<a class={className} href={`tel:${L.e164}`}><slot>{L.tel}</slot></a>

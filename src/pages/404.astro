@@ -1,0 +1,20 @@
+---
+import InnerPage from '../layouts/InnerPage.astro';
+---
+
+<InnerPage
+  title="Page Not Found | Bi-State Auto Service Center"
+  description="The page you requested could not be found."
+  h1="Page not found"
+  crumbs={[{ name: 'Page not found', href: '/404/' }]}
+  noindex
+>
+  <p>Sorry, that page isn&rsquo;t here. Try one of these:</p>
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/services/">Auto repair services</a></li>
+    <li><a href="/all-coupons/">Coupons</a></li>
+    <li><a href="/auto-repair-services-davenport-ia/">Davenport, IA location</a></li>
+    <li><a href="/auto-repair-servicess-moline-il/">Moline, IL location</a></li>
+  </ul>
+</InnerPage>

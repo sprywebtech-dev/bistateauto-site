@@ -1,0 +1,22 @@
+---
+import InnerPage from '../layouts/InnerPage.astro';
+import LocationDetails from '../components/sections/LocationDetails.astro';
+---
+
+<InnerPage
+  title="Auto Repair Davenport, IA | Bi-State Auto Service Center"
+  description="Trusted auto repair in Davenport, IA since 1978. Brakes, oil changes, exhaust, diagnostics, A/C, alignments, engine and transmission at 2209 E. 53rd St. Call (563) 355-5171."
+  h1="Davenport, IA Auto Repair Services"
+  lead="2209 E. 53rd St., Davenport, IA 52807 · Monday–Friday 7:30am–5:30pm"
+  crumbs={[{ name: 'Davenport, IA', href: '/auto-repair-services-davenport-ia/' }]}
+  image="brakes.jpg"
+  imageLabel="Davenport, IA"
+>
+  <LocationDetails loc="davenport">
+    <p slot="intro">Bi-State Auto is a leading provider of auto repair in Davenport, IA and nearby areas. We deliver trusted car repair and make sure you get the vehicle repairs you need. Stop in to see Clint Hardesty, our Service Manager, Cierra Avila, our Office Manager, and Heath Pacha, our Service Advisor.</p>
+    <h2>Highly trained mechanics</h2>
+    <p>Our mechanics are highly trained and experienced in every type of vehicle repair, and they&rsquo;re ASE certified. We work on all makes and models, foreign and domestic.</p>
+    <h2>A history of quality auto service</h2>
+    <p>We&rsquo;ve provided auto repair since 1978, with state-of-the-art diagnostics, maintenance and repair for all makes and models. When you need the best car service in Davenport, IA, count on us for accurate, safe and dependable work.</p>
+  </LocationDetails>
+</InnerPage>

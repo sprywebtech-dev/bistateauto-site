@@ -1,0 +1,46 @@
+---
+// Inner pages: hero with breadcrumbs, then the content beside the sidebar, then the call-to-action band.
+// Pages with their own full-width sections pass sidebar={false} and fill the slot with sections.
+import BaseLayout from './BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Sidebar from '../components/layout/Sidebar.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+import type { Crumb } from '../lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  h1: string;
+  lead?: string;
+  crumbs: Crumb[];
+  image?: string;
+  imageLabel?: string;
+  heroButtons?: boolean;
+  sidebar?: boolean;
+  schema?: object[];
+  noindex?: boolean;
+}
+
+const { title, description, h1, lead, crumbs, image, imageLabel, heroButtons = true, sidebar = true, schema, noindex } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} crumbs={crumbs} ogImage={image} schema={schema} noindex={noindex}>
+  <PageHero h1={h1} lead={lead} crumbs={crumbs} image={image} imageLabel={imageLabel} buttons={heroButtons} />
+  {
+    sidebar ? (
+      <>
+        <div class="band">
+          <div class="wrap layout">
+            <div class="prose">
+              <slot />
+            </div>
+            <Sidebar />
+          </div>
+        </div>
+        <CtaBand />
+      </>
+    ) : (
+      <slot />
+    )
+  }
+</BaseLayout>

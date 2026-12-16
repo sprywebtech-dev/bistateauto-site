@@ -1,0 +1,71 @@
+---
+// Every page: <head> (meta, Open Graph, JSON-LD), header, footer and the site script.
+import '@fontsource/barlow/400.css';
+import '@fontsource/barlow/600.css';
+import '@fontsource/barlow/700.css';
+import '@fontsource/barlow-condensed/700-italic.css';
+import '@fontsource/barlow-condensed/800-italic.css';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import { findImage, getImageFile } from '../lib/images';
+import { pageSchema, type Crumb } from '../lib/schema';
+import { NAME, SITE_URL } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  crumbs?: Crumb[];
+  /** File name in src/assets/images for og:image (defaults to the home hero). */
+  ogImage?: string;
+  /** Extra JSON-LD nodes (e.g. Service). */
+  schema?: object[];
+  noindex?: boolean;
+}
+
+const { title, description, crumbs = [], ogImage, schema = [], noindex = false } = Astro.props;
+const path = Astro.url.pathname;
+const canonical = SITE_URL + path;
+const og = await getImage({ src: (ogImage && findImage(ogImage)) || getImageFile('tune-up-banner.jpg'), format: 'jpg', width: 1200 });
+const ogUrl = new URL(og.src, SITE_URL).href;
+const ld = noindex ? null : pageSchema({ path, title, description, crumbs, extra: schema });
+---
+
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#7c0040" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="geo.region" content="US-IA" />
+    <meta name="geo.placename" content="Davenport" />
+    <meta name="geo.position" content="41.5743913;-90.5435846" />
+    <meta name="ICBM" content="41.5743913, -90.5435846" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {ld && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+  </head>
+  <body>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>

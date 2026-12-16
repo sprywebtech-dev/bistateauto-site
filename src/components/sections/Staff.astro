@@ -1,0 +1,25 @@
+---
+// Team cards. `short` shows only the first sentence of each bio (home page).
+import Frame from '../ui/Frame.astro';
+import { TEAM } from '../../data/site';
+interface Props {
+  short?: boolean;
+}
+const { short = false } = Astro.props;
+const firstSentence = (s: string) => s.split(/(?<=[.!])\s/)[0];
+---
+
+<div class="team">
+  {
+    TEAM.map((m) => (
+      <article class="member">
+        <Frame name={m.photo} alt={`${m.name}, ${m.title} at Bi-State Auto ${m.location}`} label="Photo coming soon" class="ph" sizes="(max-width: 520px) 92vw, (max-width: 1100px) 45vw, 280px" />
+        <div class="mb">
+          <h3>{m.name}</h3>
+          <div class="role">{m.title} · {m.location}</div>
+          <p>{short ? firstSentence(m.bio) : m.bio}</p>
+        </div>
+      </article>
+    ))
+  }
+</div>

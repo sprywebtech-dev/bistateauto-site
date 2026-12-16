@@ -1,0 +1,33 @@
+---
+import InnerPage from '../layouts/InnerPage.astro';
+import { SERVICES } from '../data/site';
+const more = [
+  ['/auto-repair-services-davenport-ia/', 'Auto Repair Davenport, IA'],
+  ['/auto-repair-servicess-moline-il/', 'Auto Repair Moline, IL'],
+  ['/fleet-maintainence/', 'Fleet Maintenance'],
+  ['/testimonials/', 'Testimonials'],
+  ['/review-site/', 'Leave a Review'],
+  ['/service-history/', 'Service History'],
+  ['/all-coupons/', 'Coupons'],
+  ['/factory-promotions/', 'Factory Promotions'],
+  ['/nationwide-peace-of-mind-warranty/', 'Nationwide Peace of Mind Warranty'],
+  ['/about-us/', 'About Us'],
+];
+---
+
+<InnerPage
+  title="Sitemap | Bi-State Auto Service Center"
+  description="All pages on the Bi-State Auto Service Center website."
+  h1="Sitemap"
+  crumbs={[{ name: 'Sitemap', href: '/sitemap/' }]}
+  heroButtons={false}
+>
+  <div class="sitemap-cols">
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/services/">Services</a></li>
+      {SERVICES.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
+    </ul>
+    <ul>{more.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+  </div>
+</InnerPage>

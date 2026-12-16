@@ -1,0 +1,30 @@
+---
+import InnerPage from '../layouts/InnerPage.astro';
+import Frame from '../components/ui/Frame.astro';
+import { serviceSchema } from '../lib/schema';
+import Tel from '../components/ui/Tel.astro';
+const path = '/computerized-diagonistics/';
+---
+
+<InnerPage
+  title="Check Engine Light & Computerized Diagnostics | Bi-State Auto"
+  description="Check engine light on? Computerized diagnostics and electrical repair in Davenport, IA and Moline, IL. We find the real problem instead of guessing with parts."
+  h1="Computerized Diagnostics & Electrical"
+  lead="We find the real problem the first time, using current diagnostic equipment, then retest to confirm the fix."
+  crumbs={[{ name: 'Services', href: '/services/' }, { name: 'Computerized Diagnostics', href: path }]}
+  image="diagonostics.jpg"
+  schema={[serviceSchema(path, 'Computerized Diagnostics and Electrical Repair', 'Check engine light diagnosis and automotive electrical repair.')]}
+>
+  <h2>Check engine light on? Call before it&rsquo;s too late.</h2>
+  <p>A check engine light is serious and should be diagnosed right away, before repair costs start to mount. It&rsquo;s your car telling you a technician needs to take a look.</p>
+  <Frame as="figure" name="check-engine.jpg" alt="Check engine warning light" label="Check Engine" class="figure" />
+  <ul>
+    <li>Most cars have four or five computers controlling everything from the engine to the brakes.</li>
+    <li>Many cars can detect minor issues before they become major repairs, but only if you act.</li>
+    <li>A car that drives normally may still be signaling a malfunction.</li>
+    <li>A check engine light that comes and goes needs checking just as much as one that stays on.</li>
+  </ul>
+  <h2>How we diagnose</h2>
+  <p>We use current computerized diagnostic equipment to find the real problem, not to swap parts by trial and error across multiple trouble codes. After the repair, we clear the codes and retest your car to confirm the fix.</p>
+  <div class="callout"><h3>Call us today</h3><p class="m0">Schedule a computerized diagnostic scan: <Tel loc="davenport" /> (Davenport) or <Tel loc="moline" /> (Moline).</p></div>
+</InnerPage>

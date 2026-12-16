@@ -1,0 +1,33 @@
+---
+import InnerPage from '../layouts/InnerPage.astro';
+import Frame from '../components/ui/Frame.astro';
+import { serviceSchema } from '../lib/schema';
+import { FLEET_LOGOS } from '../data/site';
+const path = '/fleet-maintainence/';
+---
+
+<InnerPage
+  title="Fleet Maintenance Quad Cities | Bi-State Auto Davenport & Moline"
+  description="Fleet vehicle maintenance and repair for Quad Cities businesses. Consistent fleet pricing, priority service, discounted preventive maintenance and ASE certified techs."
+  h1="Fleet Maintenance"
+  lead="Keep your business vehicles on the road with priority service and consistent fleet pricing."
+  crumbs={[{ name: 'Fleet Maintenance', href: path }]}
+  image="engine.jpg"
+  imageLabel="Fleet Maintenance"
+  schema={[serviceSchema(path, 'Fleet Maintenance', 'Fleet vehicle maintenance and repair for local businesses.')]}
+>
+  <h2>Trust, convenience &amp; know-how</h2>
+  <p>Our fleet program is built around convenience, value and trust. We&rsquo;ve been locally owned since 1978, with locations in Davenport and Moline, ASE certified technicians and a <strong>Priority Service</strong> option for fleet customers.</p>
+  <h2>Our fleet service commitments</h2>
+  <ul class="checks">
+    <li>Detailed estimates before fleet repairs</li><li>Consistent fleet pricing</li><li>Discounted preventive maintenance packages</li>
+    <li>Free multi-point inspection with each service</li><li>Modern equipment and tools</li><li>Dedicated local fleet teams</li>
+  </ul>
+  <h2>Convenience for your business</h2>
+  <ul class="checks"><li>One stop for routine maintenance through major repairs</li><li>Saturday appointments and early drop-off</li><li>Shuttle service or vehicle pickup</li></ul>
+  <Frame as="figure" name="image024.png" alt="Fleet service pricing every day" label="Fleet Service Pricing Every Day" class="figure" />
+  <h2>Local businesses that trust Bi-State</h2>
+  <div class="brands">
+    {FLEET_LOGOS.map((f) => <Frame name={`fleet-${f}.jpg`} alt="Bi-State fleet customer logo" label="Fleet customer" class="brand-chip" />)}
+  </div>
+</InnerPage>

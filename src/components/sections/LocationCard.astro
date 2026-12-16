@@ -1,0 +1,31 @@
+---
+import Frame from '../ui/Frame.astro';
+import Icon from '../ui/Icon.astro';
+import Tel from '../ui/Tel.astro';
+import { LOCATIONS, NAME, HOURS, type LocationKey } from '../../data/site';
+interface Props {
+  loc: LocationKey;
+}
+const { loc } = Astro.props;
+const L = LOCATIONS[loc];
+---
+
+<div class="loc">
+  <div class="loc-media">
+    <Frame name={L.photo} alt={`Bi-State Auto Service Center shop in ${L.label}`} label={`${L.city} shop photo`} class="shop" sizes="(max-width: 520px) 92vw, (max-width: 1120px) 46vw, 290px" />
+    <div class="map">
+      <iframe src={L.embed} title={`Map to Bi-State Auto ${L.label}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+  </div>
+  <div class="body">
+    <h3>{L.label}</h3>
+    <address>{NAME}<br />{L.street}<br />{L.city}, {L.state} {L.zip}</address>
+    <Tel loc={loc} class="tel" />
+    <span class="muted">{HOURS} · {L.staff}</span>
+    <div class="btns">
+      <a class="btn btn-brand" href={`tel:${L.e164}`}><Icon name="phone" /> Call {L.city}</a>
+      <a class="btn btn-ghost" href={L.map} rel="noopener">Directions</a>
+      <a class="btn btn-ghost" href={L.page}>{L.city} page</a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../ui/Icon.astro';
+import Tel from '../ui/Tel.astro';
+import { getImageFile } from '../../lib/images';
+import { NAME, HOURS, SERVICES, DAVENPORT, MOLINE, FACEBOOK, YOUTUBE, GOOGLE_MAP } from '../../data/site';
+
+const links = [
+  ['/auto-repair-services-davenport-ia/', 'Auto Repair Davenport, IA'],
+  ['/auto-repair-servicess-moline-il/', 'Auto Repair Moline, IL'],
+  ['/fleet-maintainence/', 'Fleet Maintenance'],
+  ['/nationwide-peace-of-mind-warranty/', 'Nationwide Warranty'],
+  ['/all-coupons/', 'Coupons'],
+  ['/factory-promotions/', 'Promotions'],
+  ['/testimonials/', 'Testimonials'],
+  ['/review-site/', 'Leave a Review'],
+  ['/about-us/', 'About Us'],
+  ['/sitemap/', 'Sitemap'],
+];
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h2>Locations</h2>
+        <address><strong>{NAME} – Davenport</strong>{DAVENPORT.street}<br />Davenport, IA {DAVENPORT.zip}<br />Phone: <Tel loc="davenport" /></address>
+        <address><strong>{NAME} – Moline</strong>{MOLINE.street}<br />Moline, IL {MOLINE.zip}<br />Phone: <Tel loc="moline" /></address>
+        <p><strong class="foot-hours">Hours:</strong> {HOURS}</p>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>{SERVICES.map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2>Bi-State Auto</h2>
+        <ul>{links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2>Follow Us</h2>
+        <div class="social">
+          <a href={FACEBOOK} rel="noopener" aria-label="Bi-State Auto on Facebook"><Icon name="facebook" /></a>
+          <a href={YOUTUBE} rel="noopener" aria-label="Bi-State Auto on YouTube"><Icon name="youtube" /></a>
+          <a href={GOOGLE_MAP} rel="noopener" aria-label="Bi-State Auto on Google Maps"><Icon name="map" /></a>
+        </div>
+        <div class="foot-logos">
+          <Image src={getImageFile('ase-logo.png')} alt="ASE Certified technicians" width={58} densities={[1, 2]} />
+          <Image src={getImageFile('napa-autocare.png')} alt="NAPA AutoCare Center" width={71} densities={[1, 2]} />
+        </div>
+        <p class="foot-cards">We accept Visa, MasterCard and Discover.</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-current-year>{new Date().getFullYear()}</span> {NAME}. All rights reserved.</span>
+      <span>Website by Spry Web Tech</span>
+    </div>
+  </div>
+  <script is:inline>
+    // The year is set at build time; this keeps it current between rebuilds.
+    document.querySelectorAll('[data-current-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
+  </script>
+</footer>
+<div class="callbar" aria-label="Call a location">
+  <a href={`tel:${DAVENPORT.e164}`}>Call Davenport<small>{DAVENPORT.tel}</small></a>
+  <a href={`tel:${MOLINE.e164}`}>Call Moline<small>{MOLINE.tel}</small></a>
+</div>
+
+<style>
+  .foot-hours {
+    color: #fff;
+  }
+  .foot-cards {
+    margin-top: 14px;
+  }
+</style>

@@ -1,0 +1,16 @@
+---
+import InnerPage from '../layouts/InnerPage.astro';
+import Tel from '../components/ui/Tel.astro';
+---
+
+<InnerPage
+  title="Vehicle Service History Records | Bi-State Auto"
+  description="Bi-State Auto keeps your vehicle's maintenance and repair records on file at our Davenport and Moline locations. Call for duplicate copies of past services."
+  h1="Service History"
+  lead="Your vehicle’s maintenance records, kept on file for you."
+  crumbs={[{ name: 'Service History', href: '/service-history/' }]}
+>
+  <h2>No more paper clutter in the glove box!</h2>
+  <p>We keep your vehicle&rsquo;s maintenance records on file at our locations. Need a duplicate copy of a past service? Just give us a call and we&rsquo;ll be glad to help.</p>
+  <div class="callout"><h3>Request your records</h3><p class="m0">Davenport: <Tel loc="davenport" /><br />Moline: <Tel loc="moline" /></p></div>
+</InnerPage>

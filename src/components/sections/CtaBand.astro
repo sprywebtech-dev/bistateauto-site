@@ -1,0 +1,15 @@
+---
+import CallButtons from '../ui/CallButtons.astro';
+interface Props {
+  heading?: string;
+  text?: string;
+}
+const { heading = 'Ready to get back on the road?', text = 'Call to schedule an appointment, or just drive in.' } = Astro.props;
+---
+
+<section class="band brand cta-band">
+  <div class="wrap">
+    <div><h2>{heading}</h2><p>{text}</p></div>
+    <CallButtons variant="gold" />
+  </div>
+</section>
