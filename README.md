@@ -41,6 +41,13 @@ coupon images, most brand and fleet logos, shocks icons, the Clint Hardesty phot
   paths (`/wp-content/`, `/wp-admin/`, `/wp-json/`, feeds, author/category/tag archives, `wp-login.php`, `xmlrpc.php`).
 - No forms on this site, so there is no D1 database and no Brevo secret.
 
+## Coming Soon mode (current)
+
+`bistateauto.com` is attached to the Worker but shows `src/pages/coming-soon.astro` while the client reviews the full
+site on `https://bistateauto.doug-2db.workers.dev/` (preview the Coming Soon page there at `/coming-soon/`). Other
+pages on the real domain 302 to `/`; spam and old WordPress URLs still return 410; www 301s to the root domain.
+**To launch:** set `"COMING_SOON": "false"` in `wrangler.jsonc`, commit and push.
+
 ## Deploy
 
 Pushing to `main` deploys to production once the repo is connected in Cloudflare (Workers & Pages → Create →

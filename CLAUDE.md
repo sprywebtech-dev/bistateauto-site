@@ -12,3 +12,5 @@ Agency: Sprywebtech (accounts in `../../CLAUDE.md`). Repo: `sprywebtech-dev/bist
 - Typos in URLs (`diagonistics`, `tranmission`, `maintainence`, `servicess`) are intentional: they are the
   indexed URLs.
 - No analytics on the original site; add GA4/Search Console when the client provides IDs.
+- Coming Soon mode: `COMING_SOON` var in `wrangler.jsonc` ("true" now). The Worker runs first for every request and
+  routes by host: real domain → Coming Soon page, workers.dev → full site (noindex). Launch = set it to "false" and push.
