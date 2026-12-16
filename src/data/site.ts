@@ -107,8 +107,8 @@ export const NAV = [
 
 export const TEAM = [
   {
-    photo: 'heath-pacha.jpg', name: 'Heath Pacha', title: 'Service Advisor', location: 'Davenport',
-    bio: 'Heath has more than 25 years of experience as a Service Advisor and is a graduate of WyoTech. Stop in to see Heath at our Davenport location today!',
+    photo: 'jeff-lingafelter.jpg', name: 'Jeff Lingafelter', title: 'Store Manager', location: 'Moline',
+    bio: 'Jeff brings over 35 years of experience in the automotive industry. With decades of industry knowledge and experience, he is dedicated to helping customers and making sure their automotive needs are taken care of. Call or stop in to see Jeff at our Moline location today!',
   },
   {
     photo: 'cierra-avila.jpg', name: 'Cierra Avila', title: 'Office Manager', location: 'Davenport',
@@ -117,10 +117,6 @@ export const TEAM = [
   {
     photo: 'clint-hardesty.jpg', name: 'Clint Hardesty', title: 'Service Manager', location: 'Davenport',
     bio: 'Clint is a graduate of WyoTech and brings over 25 years of experience in the automotive industry, and has been with Bi-State for 15 years! Known for being knowledgeable, hardworking and friendly, Clint takes pride in helping customers and making sure their vehicles are in good hands. Stop in to see Clint at our Davenport location today!',
-  },
-  {
-    photo: 'jeff-lingafelter.jpg', name: 'Jeff Lingafelter', title: 'Store Manager', location: 'Moline',
-    bio: 'Jeff brings over 35 years of experience in the automotive industry. With decades of industry knowledge and experience, he is dedicated to helping customers and making sure their automotive needs are taken care of. Call or stop in to see Jeff at our Moline location today!',
   },
 ];
 
