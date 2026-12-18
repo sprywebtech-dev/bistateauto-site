@@ -6,25 +6,23 @@
  */
 import { Image } from 'astro:assets';
 import { getImageFile } from '../../lib/images';
-import { DAVENPORT, MOLINE, COUPON_EXPIRES } from '../../data/site';
+import { DAVENPORT, MOLINE } from '../../data/site';
 
 interface Props {
   /** Element id, also the downloaded file name. */
   id: string;
   /** Fine print under the offer. */
   fine: string;
-  /** Add "Expires <COUPON_EXPIRES>" after the fine print. */
-  expires?: boolean;
 }
 
-const { id, fine, expires = true } = Astro.props;
+const { id, fine } = Astro.props;
 ---
 
 <div class="coupon-wrap" id={id}>
   <div class="coupon">
     <div class="c-brand"><Image src={getImageFile('bi-state.png')} alt="Bi-State Auto Service Center" width={200} densities={[1, 2]} /></div>
     <slot />
-    <p class="fine">{fine}{expires && <> <strong class="c-exp">Expires {COUPON_EXPIRES}</strong></>}</p>
+    <p class="fine">{fine}</p>
     <p class="c-locs">Davenport {DAVENPORT.tel} &middot; Moline {MOLINE.tel}</p>
   </div>
   <div class="coupon-actions">

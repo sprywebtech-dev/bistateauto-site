@@ -59,7 +59,6 @@ Review on `https://bistateauto.doug-2db.workers.dev/` (noindex there via `public
 
 - Moline address: "1849 15th St. Place" vs "1849 E 15th St. Place" (match the Google Business Profile).
 - Moline map coordinates in the schema (41.493408, -90.514037) are from the old map embed; verify.
-- New Customer Special has no expiry date; confirm it is ongoing.
 - Fleet page mentions Saturday appointments; posted hours are Mon–Fri only.
 - Two testimonials (Manny Kardaras, Jamie Hoffman) are shortened; get the full text.
 - NAPA AutoCare logo is a crop; replace with an official file.

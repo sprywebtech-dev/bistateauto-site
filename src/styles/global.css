@@ -407,7 +407,6 @@ p{margin:0 0 1em}
 .coupon .c-scale th{font-size:17px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);padding:0 12px 8px;vertical-align:bottom}
 .coupon .c-scale td{padding:6px 12px;border-top:1px solid var(--line)}
 .coupon .c-scale td+td{color:var(--gold)}
-.coupon .c-exp{color:#fff;white-space:nowrap}
 @media print{
   .topbar,.site-header,.site-footer,.callbar,.page-hero,.sidebar,.cta-band,.print-btn,.crumbs{display:none!important}
   body{background:#fff!important;color:#000;padding:0}
@@ -416,7 +415,7 @@ p{margin:0 0 1em}
   .coupon{background:#fff!important;color:#000}
   .coupon .what,.coupon .c-locs{color:#000}.coupon .big{color:#7c0040}.coupon .fine{color:#333}
   .coupon-actions{display:none!important}
-  .coupon .c-sub,.coupon .c-list,.coupon .c-scale th,.coupon .c-exp{color:#000}.coupon .c-scale td+td{color:#7c0040}
+  .coupon .c-sub,.coupon .c-list,.coupon .c-scale th{color:#000}.coupon .c-scale td+td{color:#7c0040}
   .coupon .c-kicker{background:#7c0040!important;color:#fff!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
 
