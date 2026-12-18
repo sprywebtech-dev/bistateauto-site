@@ -105,6 +105,9 @@ export const NAV = [
   { href: '/about-us/', label: 'About Us' },
 ];
 
+/** Expiry printed on the coupons at /all-coupons/ (MM/DD/YY). Update when the client sends new coupons. */
+export const COUPON_EXPIRES = '03/01/26';
+
 export const TEAM = [
   {
     photo: 'jeff-lingafelter.jpg', name: 'Jeff Lingafelter', title: 'Store Manager', location: 'Moline',

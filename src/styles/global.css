@@ -385,7 +385,7 @@ p{margin:0 0 1em}
 @media (max-width:520px){.loc-media{grid-template-columns:minmax(0,1fr)}.loc-media .map{border-left:0;border-top:1px solid var(--line)}}
 .loc .tel,.call-card a.num,.topbar a{color:#fff}
 .loc .tel{color:var(--gold)}
-.coupon-list{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;margin:10px 0 30px}
+.coupon-list{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;margin:10px 0 30px}
 .coupon-wrap{display:grid;gap:10px;justify-items:start}
 .coupon-wrap>.coupon,.coupon-wrap>.coupon-img{width:100%}
 .coupon{border:3px dashed var(--gold);border-radius:14px;padding:26px;background:linear-gradient(160deg,rgba(124,0,64,.55),var(--panel));text-align:center}
@@ -396,6 +396,18 @@ p{margin:0 0 1em}
 .coupon-img{background:#fff;border-radius:12px;overflow:hidden;border:3px dashed var(--gold)}
 .coupon-img img{width:100%}
 .coupon-img.noimg{min-height:220px}
+.coupon-actions{display:flex;flex-wrap:wrap;gap:10px}
+.coupon .c-kicker{display:inline-block;background:var(--gold);color:var(--gold-ink);font:800 italic 22px/1 var(--head);letter-spacing:.8px;text-transform:uppercase;padding:8px 16px;border-radius:6px;margin:0 0 12px}
+.coupon .c-sub{font:800 italic 22px/1.1 var(--head);color:#fff;margin-top:6px}
+.coupon .c-text{font-size:18px;margin:10px auto 6px;max-width:44ch}
+.coupon .c-split{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px 28px;align-items:center;margin:10px 0 4px}
+.coupon .c-split .big{font-size:clamp(48px,7vw,76px)}
+.coupon .c-list{list-style:none;padding:0;margin:0;font:700 italic 20px/1.5 var(--head);color:var(--muted)}
+.coupon .c-scale{margin:8px auto 4px;border-collapse:collapse;font:800 italic 24px/1.2 var(--head);width:min(100%,520px)}
+.coupon .c-scale th{font-size:17px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);padding:0 12px 8px;vertical-align:bottom}
+.coupon .c-scale td{padding:6px 12px;border-top:1px solid var(--line)}
+.coupon .c-scale td+td{color:var(--gold)}
+.coupon .c-exp{color:#fff;white-space:nowrap}
 @media print{
   .topbar,.site-header,.site-footer,.callbar,.page-hero,.sidebar,.cta-band,.print-btn,.crumbs{display:none!important}
   body{background:#fff!important;color:#000;padding:0}
@@ -403,6 +415,9 @@ p{margin:0 0 1em}
   body.print-one .coupon-wrap:not(.printing){display:none!important}
   .coupon{background:#fff!important;color:#000}
   .coupon .what,.coupon .c-locs{color:#000}.coupon .big{color:#7c0040}.coupon .fine{color:#333}
+  .coupon-actions{display:none!important}
+  .coupon .c-sub,.coupon .c-list,.coupon .c-scale th,.coupon .c-exp{color:#000}.coupon .c-scale td+td{color:#7c0040}
+  .coupon .c-kicker{background:#7c0040!important;color:#fff!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
 
 

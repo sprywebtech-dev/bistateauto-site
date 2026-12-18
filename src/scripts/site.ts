@@ -1,4 +1,4 @@
-// Mobile menu, Services dropdown, click-to-load YouTube videos and single-coupon printing.
+// Mobile menu, Services dropdown, click-to-load YouTube videos, single-coupon printing and coupon downloads.
 
 const nav = document.getElementById('site-nav');
 const menuBtn = document.querySelector<HTMLButtonElement>('.menu-btn');
@@ -84,5 +84,33 @@ document.querySelectorAll<HTMLButtonElement>('.print-btn[data-print]').forEach((
     } catch {
       done();
     }
+  });
+});
+
+// Download a coupon as a PNG (html-to-image is loaded only when a Download button is clicked)
+document.querySelectorAll<HTMLButtonElement>('.download-btn[data-download]').forEach((btn) => {
+  btn.addEventListener('click', async () => {
+    const id = btn.dataset.download ?? '';
+    const coupon = document.getElementById(id)?.querySelector<HTMLElement>('.coupon');
+    if (!coupon) return;
+    const label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Preparing…';
+    try {
+      const { toPng } = await import('html-to-image');
+      const url = await toPng(coupon, { pixelRatio: 2, backgroundColor: '#1d1d22', style: { margin: '0' } });
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `bi-state-auto-${id}.png`;
+      a.click();
+    } catch (err) {
+      console.error('Coupon download failed', err);
+      btn.textContent = 'Download failed: try Print';
+      setTimeout(() => (btn.textContent = label), 3000);
+      return;
+    } finally {
+      btn.disabled = false;
+    }
+    btn.textContent = label;
   });
 });

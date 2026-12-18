@@ -1,39 +1,78 @@
 ---
-import { Image } from 'astro:assets';
 import InnerPage from '../layouts/InnerPage.astro';
-import Frame from '../components/ui/Frame.astro';
-import { getImageFile } from '../lib/images';
-import { DAVENPORT, MOLINE } from '../data/site';
+import Coupon from '../components/sections/Coupon.astro';
+
+const SCALE: [string, string][] = [
+  ['$50.00 – $99.99', '$10 OFF'],
+  ['$100.00 – $199.99', '$20 OFF'],
+  ['$200.00 – $299.99', '$30 OFF'],
+  ['$300.00 – $499.99', '$40 OFF'],
+  ['$500.00 or more', '$50 OFF'],
+];
 ---
 
 <InnerPage
   title="Auto Repair Coupons Davenport & Moline | Bi-State Auto"
-  description="Auto repair coupons and deals from Bi-State Auto Service Center, including air conditioning service and our new customer special: 15% off parts."
+  description="Auto repair coupons and deals from Bi-State Auto Service Center, including a sliding-scale discount, brake and exhaust savings, A/C service, free warning light scans and 15% off parts for new customers."
   h1="Coupons"
   lead="Money-saving offers for Quad Cities drivers."
   crumbs={[{ name: 'Coupons', href: '/all-coupons/' }]}
 >
-  <p class="lead coupons-intro">Save on your next visit to Bi-State Auto. Print a coupon or show it on your phone when you check in at either location.</p>
+  <p class="lead coupons-intro">Save on your next visit to Bi-State Auto. Print or download a coupon, or show it on your phone, when you check in at either location.</p>
   <div class="coupon-list">
-    <div class="coupon-wrap" id="coupon-new-customer">
-      <div class="coupon">
-        <div class="c-brand"><Image src={getImageFile('bi-state.png')} alt="Bi-State Auto Service Center" width={200} densities={[1, 2]} /></div>
-        <div class="what">New Customer Special</div>
-        <div class="big">15% OFF</div>
-        <div class="what">Parts Only</div>
-        <p class="fine">Labor and tires not included. Not valid with any other offer. Present coupon at time of service.</p>
-        <p class="c-locs">Davenport {DAVENPORT.tel} &middot; Moline {MOLINE.tel}</p>
+    <Coupon id="coupon-new-customer" fine="Labor and tires not included. Not valid with any other offer. Present coupon at time of service." expires={false}>
+      <div class="what">New Customer Special</div>
+      <div class="big">15% OFF</div>
+      <div class="what">Parts Only</div>
+    </Coupon>
+
+    <Coupon id="coupon-sliding-scale" fine="Most cars and light trucks. Not valid with any other coupon, offer or special. In lieu of other offers.">
+      <div class="c-kicker">Save Now!</div>
+      <div class="what">The &ldquo;Sliding Scale&rdquo; Coupon</div>
+      <table class="c-scale">
+        <thead><tr><th scope="col">If your vehicle service totals</th><th scope="col">You will receive this discount</th></tr></thead>
+        <tbody>
+          {SCALE.map(([total, off]) => <tr><td>{total}</td><td>{off}</td></tr>)}
+        </tbody>
+      </table>
+    </Coupon>
+
+    <Coupon id="coupon-brakes" fine="Most cars and light trucks. Labor not included. Not valid with any other coupon, offer or special. In lieu of other offers.">
+      <div class="what">Lifetime Warranty Brake Pads/Shoes</div>
+      <div class="c-split">
+        <div><div class="big">$30 OFF</div><div class="c-sub">2 Wheel Brake Job</div></div>
+        <div><div class="big">$60 OFF</div><div class="c-sub">4 Wheel Brake Job</div></div>
       </div>
-      <button class="btn btn-ghost print-btn" type="button" data-print="coupon-new-customer">Print this coupon</button>
-    </div>
-    {
-      ['coupon-1-1-new.jpg', 'coupon-2-2-new.jpg'].map((file, i) => (
-        <div class="coupon-wrap" id={`coupon-${i + 1}`}>
-          <Frame name={file} alt="Bi-State Auto coupon" label="Coupon" class="coupon-img" />
-          <button class="btn btn-ghost print-btn" type="button" data-print={`coupon-${i + 1}`}>Print this coupon</button>
+    </Coupon>
+
+    <Coupon id="coupon-exhaust" fine="Most cars and light trucks. Labor not included. Not valid with any other coupon, offer or special. In lieu of other offers.">
+      <div class="c-kicker">We&rsquo;re Still Your Exhaust Experts!</div>
+      <div class="big">15% OFF</div>
+      <div class="what">Any Exhaust Repair</div>
+    </Coupon>
+
+    <Coupon id="coupon-ac" fine="Inspection does not include opening the refrigerant portion of the system. Cost will apply for parts and services needed to repair the system. Refrigerant r134a available an extra cost. Not valid with any other coupon, offer or special.">
+      <div class="c-kicker">Air Conditioning Service</div>
+      <div class="c-split">
+        <div>
+          <div class="what">FREE A/C Check</div>
+          <ul class="c-list">
+            <li>Visual inspection of the A/C components</li>
+            <li>Check belts</li>
+            <li>Check A/C temperature &amp; operation</li>
+            <li>Monitor air flow from vents</li>
+          </ul>
         </div>
-      ))
-    }
+        <div><div class="big">15% OFF</div><div class="what">Any A/C Service</div></div>
+      </div>
+    </Coupon>
+
+    <Coupon id="coupon-warning-light" fine="Additional charges may apply should further diagnostics be needed to determine cause.">
+      <div class="c-kicker">Warning Light Scan</div>
+      <div class="big">FREE</div>
+      <p class="c-text">If a warning light is on, your vehicle is telling you it has a problem!</p>
+      <div class="what">We will report your trouble codes for FREE!</div>
+    </Coupon>
   </div>
   <div class="callout">
     <h3>More ways to save</h3>
